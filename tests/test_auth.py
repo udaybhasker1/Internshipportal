@@ -45,16 +45,15 @@ def test_intern_cannot_access_admin_routes(app_client):
     assert response.status_code == 401
 
 
-def test_admin_can_access_admin_routes(app_client):
+def test_admin_cannot_access_intern_routes(app_client):
     client, db_path = app_client
     login_as_admin(
         client,
         db_path,
-        email="rbac_admin@example.test",
+        email="admin_intern_boundary@example.test",
         password="AdminPass123!",
     )
 
-    response = client.get("/admin/csv/enrollments")
+    response = client.get("/intern/my-applications")
 
-    assert response.status_code == 200
-    assert response.mimetype == "text/csv"
+    assert response.status_code == 401
